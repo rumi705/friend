@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Khasru 🤝</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+  color: #f6a623;
+  margin: 10px 0;
+  font-size: 26px;
+}
+
+.card p {
+  color: #555;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.friend-gif {
+  width: 100%;
+  border-radius: 15px;
+  margin: 15px 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.buttons {
+  margin-top: 25px;
+}
+
+button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 0 8px;
+}
+
+#yesBtn {
+  background: #f6a623;
+  color: white;
+}
+
+#noBtn {
+  background: #ddd;
+  color: #333;
+}
+
+.heart-float {
+  position: fixed;
+  font-size: 25px;
+  pointer-events: none;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+  <h2>Hey Khasru! 🤝</h2>
+  <p>You know what they say...</p>
+  <p>Good friends are hard to find 🌟</p>
+
+  <img src="friend.gif" alt="Friendship" class="friend-gif">
+
+  <p><strong>Will you be my forever well-wisher? 💛</strong></p>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 🤗</button>
+    <button id="noBtn">NO 😜</button>
+  </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+let yesFontSize = 16;
+
+// NO button runs away
+document.body.addEventListener("mousemove", function(e) {
+  if (!noBtn) return;
+
+  const rect = noBtn.getBoundingClientRect();
+  const btnX = rect.left + rect.width / 2;
+  const btnY = rect.top + rect.height / 2;
+
+  const distX = e.clientX - btnX;
+  const distY = e.clientY - btnY;
+  const dist = Math.sqrt(distX * distX + distY * distY);
+
+  if (dist < 100) {
+    const randomX = Math.random() * (window.innerWidth - 150);
+    const randomY = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    yesFontSize = yesFontSize + 2;
+    yesBtn.style.fontSize = yesFontSize + "px";
+  }
+});
+
+// YES button clicked
+yesBtn.addEventListener("click", function() {
+  document.getElementById("mainCard").innerHTML = `
+    <h2>YAYYY!!! 🎉🎊🥳</h2>
+    <p style="font-size: 18px; font-weight: bold; color: #f6a623;">
+      YESSS!! That just made my day!! 🙌
+    </p>
+    <p style="font-size: 15px; color: #888; line-height: 1.8;">
+      Forever and always your well-wisher! 💛<br>
+      Through every high and every low,<br>
+      I got your back! 🤝
+    </p>
+  `;
+
+  // Emojis floating up
+  const emojis = ["🎉", "🎊", "⭐", "💛", "🤝", "🥳"];
+  setInterval(function() {
+    const emoji = document.createElement("div");
+    emoji.className = "heart-float";
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * window.innerWidth + "px";
+    emoji.style.top = window.innerHeight + "px";
+    document.body.appendChild(emoji);
+    setTimeout(function() { emoji.remove(); }, 4000);
+  }, 300);
+
+  // Confetti
+  const colors = ["#f6a623", "#ffd166", "#06d6a0", "#118ab2", "#ff4d6d"];
+  setInterval(function() {
+    const conf = document.createElement("div");
+    conf.className = "confetti-piece";
+    conf.style.left = Math.random() * window.innerWidth + "px";
+    conf.style.top = "-20px";
+    conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+    document.body.appendChild(conf);
+    setTimeout(function() { conf.remove(); }, 3000);
+  }, 100);
+});
+</script>
+
+</body>
+</html>
